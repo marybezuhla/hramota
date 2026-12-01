@@ -34,15 +34,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          TAG="$(gh api "repos/$REPO/releases/latest" --jq .tag_name)"
-          KEEP="$(gh api "repos/$REPO/commits/$TAG" --jq .sha)"
-          echo "Keeping the runs of $TAG ($KEEP)."
+          # No release yet (404): nothing is kept. gh prints the error body on stdout, so the || matters
+          TAG="$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null)" || TAG=""
+          KEEP=""
+          [ -n "$TAG" ] && KEEP="$(gh api "repos/$REPO/commits/$TAG" --jq .sha)"
+          echo "Keeping the runs of ${TAG:-no release} (${KEEP:-none})."
           runs=0; deps=0
           # Runs: only finished ones; a build still going or waiting for approval (a release) is never touched
           gh api --paginate "repos/$REPO/actions/runs?per_page=100" --jq '.workflow_runs[] | "\(.id) \(.head_sha) \(.status)"' > runs.txt
           while read -r id sha status; do
             [ "$id" = "$SELF" ] && continue
-            [ "$sha" = "$KEEP" ] && continue
+            [ -n "$KEEP" ] && [ "$sha" = "$KEEP" ] && continue
             [ "$status" != "completed" ] && { echo "Left as it is (not finished): run $id"; echo "$sha" >> busy.txt; continue; }
             gh api -X DELETE "repos/$REPO/actions/runs/$id" >/dev/null 2>&1 && runs=$((runs+1)) || echo "::warning::run $id not deleted"
           done < runs.txt
@@ -50,7 +52,7 @@ jobs:
           gh api --paginate "repos/$REPO/deployments?per_page=100" --jq '.[] | "\(.id) \(.sha)"' > deps.txt
           touch busy.txt
           while read -r id sha; do
-            [ "$sha" = "$KEEP" ] && continue
+            [ -n "$KEEP" ] && [ "$sha" = "$KEEP" ] && continue
             # The deployment of a build still waiting for approval stays with it
             grep -qx "$sha" busy.txt && continue
             gh api -X POST "repos/$REPO/deployments/$id/statuses" -f state=inactive >/dev/null 2>&1 || true
@@ -66,4 +68,4 @@ jobs:
             grep -qxF "$b" open.txt && { echo "Left as it is (open pull request): $b"; continue; }
             gh api -X DELETE "repos/$REPO/git/refs/heads/$b" >/dev/null 2>&1 && branches=$((branches+1)) || echo "::warning::branch $b not deleted"
           done < branches.txt
-          echo "Deleted $runs runs, $deps deployment records and $branches branches; kept those of $TAG and the branch $MAIN." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Deleted $runs runs, $deps deployment records and $branches branches; kept those of ${TAG:-no release} and the branch $MAIN." | tee -a "$GITHUB_STEP_SUMMARY"
