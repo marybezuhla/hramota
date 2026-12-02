@@ -28,7 +28,7 @@
 ## Прозорість
 
 - **Дозволи:** лише два, щоб читати вголос із вимкненим екраном (фонове відтворення). Збірка зупиняється, якщо зʼявляється дозвіл на інтернет.
-- **Голоси** ви завантажуєте самі у своєму браузері: Тетяну з GitHub (випуск Писанки v1.0.0), Cori з Hugging Face. Ці сайти бачать IP-адресу телефона. Сама Грамота в інтернет не ходить.
+- **Голоси** ви завантажуєте самі у своєму браузері: Тетяну з GitHub, Cori з Hugging Face. Ці сайти бачать IP-адресу телефона. Сама Грамота в інтернет не ходить.
 - **Шифрування:** сховище під замком не шифрує налаштувань і файлів, що лежать на телефоні поза Грамотою. Захист — це блокування екрана телефона: хто його знає, відкриє й Грамоту. Документи, які ви зберегли чи надрукували в PDF, не шифруються.
 - **Точність:** кожна збірка малює набір тестових документів і порівнює їх із LibreOffice; звіт і картинки — у гілці `ci-logs` (`render/report.md`).
 - **Підпис:** справжній APK підписано сертифікатом із відбитком SHA-256 `01:AD:19:74:BE:98:AD:F3:0F:05:FB:7E:82:0E:18:5F:E2:72:E8:74:6D:77:50:64:65:F8:4F:68:12:87:7E:BD`. Перевірити без жодного застосунку: `apksigner verify --print-certs hramota-<версія>.apk` (з Android SDK Build Tools) має показати саме цей відбиток.
@@ -69,7 +69,7 @@ A private offline office for Android: documents, spreadsheets, presentations, PD
 ## Transparency
 
 - **Permissions:** only two, to read aloud with the screen off (background playback). The build stops if an internet permission appears.
-- **Voices** you download yourself in your browser: Tetiana from GitHub (the Pysanka v1.0.0 release), Cori from Hugging Face. These sites see the phone's IP address. Hramota itself never goes online.
+- **Voices** you download yourself in your browser: Tetiana from GitHub, Cori from Hugging Face. These sites see the phone's IP address. Hramota itself never goes online.
 - **Encryption:** locked storage does not encrypt the settings or files kept on the phone outside Hramota. The protection is the phone's screen lock: whoever knows it can open Hramota too. Documents you save or print to PDF are not encrypted.
 - **Accuracy:** every build draws a set of test documents and compares them with LibreOffice; the report and pictures are in the `ci-logs` branch (`render/report.md`).
 - **Signing:** the genuine APK is signed with a certificate whose SHA-256 fingerprint is `01:AD:19:74:BE:98:AD:F3:0F:05:FB:7E:82:0E:18:5F:E2:72:E8:74:6D:77:50:64:65:F8:4F:68:12:87:7E:BD`. To check it without any app: `apksigner verify --print-certs hramota-<version>.apk` (from the Android SDK Build Tools) must show exactly this fingerprint.
