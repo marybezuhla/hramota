@@ -58,7 +58,9 @@
 - **Мережа:** дозволу на інтернет немає; збірка зупиняється, якщо він з'являється.
 - **Файли:** застосунок бачить лише файли, які ви відкрили самі. Хмарну копію Android вимкнено.
 - **Голоси** ви завантажуєте самі у своєму браузері: Тетяну з GitHub (випуск Писанки v1.0.0), Cori з Hugging Face; ці сайти бачать IP-адресу телефону. Сама Грамота в інтернет не ходить.
-- **Підпис:** релізи підписуються окремим кроком після схвалення; відбиток сертифіката — у [`signing/certificate-sha256.txt`](signing/certificate-sha256.txt).
+- **Підпис:** релізи підписуються окремим кроком після схвалення. Відбиток сертифіката SHA-256 `01ad1974be98adf30f05fb7e820e185fe272e8746d77506465f84f6812877ebd` (він же в [`signing/certificate-sha256.txt`](signing/certificate-sha256.txt)); перевірка: `apksigner verify --print-certs hramota-<версія>.apk`.
+- **Приватність і безпека:** [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md).
+- **Як створено:** код написано за допомогою ШІ (Claude, Anthropic) під керівництвом і з тестуванням авторки. *The code was written with AI (Claude, Anthropic), directed and tested by the author.*
 
 ## Ліцензія
 

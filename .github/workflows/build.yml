@@ -184,11 +184,13 @@ jobs:
         with:
           name: build-log
           path: log/
+          retention-days: 7
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hramota-unsigned
           path: app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: ${{ github.event_name == 'pull_request' && 3 || 14 }}
 
   # Saves the build log to the ci-logs branch. Runs no project code.
   logs:
@@ -299,6 +301,7 @@ jobs:
         with:
           name: hramota-signed
           path: out/*.apk
+          retention-days: 7
 
   # Publishes the signed APK. Never sees the signing key; uses only GitHub's own gh tool.
   publish:
