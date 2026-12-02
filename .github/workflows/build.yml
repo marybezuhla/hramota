@@ -81,6 +81,13 @@ jobs:
         shell: bash
         run: bash .github/check-permissions.sh app/build/outputs/apk/release/app-release-unsigned.apk
 
+      - name: Check the manifest (no cloud backup, no plain HTTP, not debuggable, nothing open to other apps without a reason)
+        shell: bash
+        run: |
+          set -euo pipefail
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          python3 .github/check-manifest.py "$AAPT" app/build/outputs/apk/release/app-release-unsigned.apk
+
       # Accuracy report: LibreOffice renders the same test documents (with the same free fonts);
       # the difference per page goes to the log. A report for now, not a gate.
       - name: Compare rendering with LibreOffice

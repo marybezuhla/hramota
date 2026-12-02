@@ -1,0 +1,12 @@
+<p>Hramota is a private offline office in Ukrainian and English: documents, spreadsheets, presentations, PDF and books. The app has no internet permission and sees only the files you open yourself.</p>
+<ul>
+<li><b>Privacy.</b> No accounts, ads or tracking. Optional locked storage: everything Hramota remembers is encrypted and opens with the screen lock. Backups by hand, with a password.</li>
+<li><b>Word, Excel, PowerPoint, PDF.</b> DOCX and DOC in pages, as in Word; XLSX, XLS, CSV; PPTX and PPT; ODT, TXT, Markdown. PDF in an isolated process with no rights at all.</li>
+<li><b>Editing</b> Word, Excel and PowerPoint: whatever you did not change stays in the file exactly as it was.</li>
+<li><b>EPUB and FB2 books</b> with highlights, notes and bookmarks; a shelf with covers.</li>
+<li><b>Document inspector:</b> macros, embedded files, trackers, author and revisions left in the file.</li>
+<li><b>Search, comparing versions, printing and PDF.</b></li>
+<li><b>Reading aloud without internet</b> in a Ukrainian and an English voice; StarDict dictionaries.</li>
+<li><b>Themes:</b> five day and five night themes, or the phone's colours.</li>
+</ul>
+<p>Requires Android 12 or newer. The code was written with AI (Claude, Anthropic), directed and tested by the author.</p>
