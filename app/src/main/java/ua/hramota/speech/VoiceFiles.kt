@@ -32,10 +32,10 @@ object VoiceFiles {
         /** Debug builds (the device tests) carry the voice as an asset under this name. */
         val asset: String,
     ) {
-        /** Tetiana (robinhad/ukrainian-tts v5.0.0, as ONNX): lies in Pysanka's v1.0.0 release, never deleted. */
+        /** Tetiana (robinhad/ukrainian-tts v5.0.0, as ONNX): goes out with every Hramota release (built from src/main/voice). */
         TETIANA(
             "uk-tetiana.onnx", "uk-tetiana.onnx",
-            "https://github.com/marybezuhla/pysanka/releases/download/v1.0.0/uk-tetiana.onnx",
+            "https://github.com/marybezuhla/hramota/releases/latest/download/uk-tetiana.onnx",
             151_507_141L, "6d76437e89207e973266b7b3911de8f2bab8cef25bbaaeeb40d34f5a0bae8df9", "voice/uk-tetiana.onnx",
         ),
 
