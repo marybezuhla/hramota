@@ -17,7 +17,7 @@ import java.util.Locale
 /**
  * Debug build only. Replaces everything Hramota remembers with the invented demo documents
  * (assets/demo/<language>/, written by scripts/screenshots/make_demo.py), kept on the shelf the way
- * «Keep in Hramota» keeps them, with their covers; then opens the app.
+ * «Keep in Hramota» keeps them, with the book's cover; then opens the app.
  */
 class DemoActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,10 +56,13 @@ class DemoActivity : Activity() {
             }
             library.update(id) { ua.hramota.data.LibraryEntry(id, name, format.label, uri.toString(), openedAt = now - (i + 1) * 3_600_000L, shelves = shelves) }
             library.get(id)?.let { Shelf.keepCopy(this, it) }
-            assets.open("demo/$lang/cover-$name.png").use { Shelf.putCover(this, id, it.readBytes()) }
-            // A few marked passages in the book, in different colours, one with a note
-            if (book) listOf(Note(2, 0, 2, 80, 0, at = 1), Note(5, 0, 5, 120, 1, if (lang == "uk") "Записати в зошит" else "Copy into the notebook", at = 2), Note(9, 0, 9, 90, 2, at = 3))
-                .forEach { library.putNote(id, it) }
+            if (book) {
+                // The book's own cover; the other documents get the covers Hramota draws for them
+                assets.open("demo/$lang/cover-$name.png").use { Shelf.putCover(this, id, it.readBytes()) }
+                // A few marked passages in paragraphs (block 0 is the first chapter's title), one with a note
+                listOf(Note(3, 0, 3, 90, 0, at = 1), Note(5, 0, 5, 120, 1, if (lang == "uk") "Записати в зошит" else "Copy into the notebook", at = 2), Note(12, 0, 12, 80, 2, at = 3))
+                    .forEach { library.putNote(id, it) }
+            }
         }
     }
 }

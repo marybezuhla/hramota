@@ -15,6 +15,8 @@ adb install -r "$APK" >/dev/null
 # A tidy status bar: fixed clock, full battery, no notifications.
 adb shell settings put global sysui_demo_allowed 1
 demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
+# 24-hour time, so the clock reads 14:05 in English too
+adb shell settings put system time_12_24 24
 demo enter; demo clock -e hhmm 1405; demo battery -e level 100 -e plugged false
 demo network -e wifi show -e level 4; demo network -e mobile show -e level 4; demo notifications -e visible false
 
@@ -74,7 +76,7 @@ run() {
   adb shell am start -W -n $PKG/.DemoActivity >/dev/null
   sleep 8; start_app; shelf
   # The book: a few pages in, where the marked passages are
-  tap "$BOOK" 150; sleep 4; next_page; next_page; shot 04_book
+  tap "$BOOK" 150; sleep 4; next_page; shot 04_book
   # Reading aloud from here
   tap "$(s $RES more)"; tap "$(s $RES read_aloud_start)"; sleep 6; shot 05_read_aloud
   tap "$(s $RES read_stop)" || true; back
@@ -86,7 +88,7 @@ run() {
   adb shell cmd uimode night yes >/dev/null; start_app; shelf; shot 06_home_night
   adb shell cmd uimode night no >/dev/null; start_app
   tap "$(s $RES settings)"; to_top "$(s $RES settings_look)" 420; shot 07_themes
-  to_top "$(s $RES settings_about)" 420; shot 08_about
+  to_top "$(s $RES settings_about)" 340; shot 08_about
 }
 
 # For review: a narrow phone with a large font, and a tablet by day and at night.

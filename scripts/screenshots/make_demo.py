@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Writes the invented demo documents for the store screenshots into app/src/debug/assets/demo/<lang>/,
-with a cover picture for each (cover-<file>.png). Every text, name and number here is made up.
+with the book's cover picture (cover-<book>.png). Every text, name and number here is made up.
 
-    python3 scripts/screenshots/make_demo.py      (needs python-docx, openpyxl, python-pptx, reportlab, Pillow
-                                                   and LibreOffice for the covers of the office files)
+    python3 scripts/screenshots/make_demo.py      (needs python-docx, openpyxl, python-pptx, reportlab and Pillow)
 The files are committed, so the screenshot workflow does not need any of this."""
-import io, os, shutil, subprocess, sys, tempfile, zipfile
+import io, os, shutil, zipfile
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -45,6 +44,7 @@ T = {
   remont_steps_h="Порядок робіт", remont_steps=["Зняти старі шафки й вимкнути газ", "Вирівняти стіни й пофарбувати стелю", "Покласти плитку над робочою поверхнею", "Встановити нові шафки й плиту", "Прибрати й запросити сусідів на чай"],
   remont_cost_h="Кошторис", remont_cost_cols=["Що", "Кількість", "Ціна, грн"],
   remont_cost=[("Фарба для стелі", "2 банки", "1 400"), ("Плитка", "4 м²", "3 200"), ("Шафки", "5 шт.", "18 500"), ("Плита", "1 шт.", "14 900"), ("Разом", "", "38 000")],
+  remont_note_h="Не забути", remont_note="Попередити сусідів про шум за тиждень і домовитися з майстром про плитку на суботу.",
   lease_name="Договір оренди (чернетка).docx", lease_title="Договір оренди квартири",
   lease_author="Олена Коваль",
   lease_body=["Орендодавець передає, а Орендар приймає у тимчасове користування квартиру за адресою, зазначеною в додатку 1.",
@@ -95,6 +95,7 @@ T = {
   remont_steps_h="Order of work", remont_steps=["Take down the old cupboards and turn off the gas", "Level the walls and paint the ceiling", "Tile the wall above the worktop", "Fit the new cupboards and the cooker", "Clean up and invite the neighbours for tea"],
   remont_cost_h="Estimate", remont_cost_cols=["Item", "Quantity", "Price, €"],
   remont_cost=[("Ceiling paint", "2 tins", "35"), ("Tiles", "4 m²", "80"), ("Cupboards", "5", "460"), ("Cooker", "1", "370"), ("Total", "", "945")],
+  remont_note_h="Remember", remont_note="Warn the neighbours about the noise a week ahead and book the tiler for Saturday.",
   lease_name="Lease agreement (draft).docx", lease_title="Flat lease agreement",
   lease_author="Olena Koval",
   lease_body=["The Landlord lets and the Tenant takes for temporary use the flat at the address given in Annex 1.",
@@ -151,17 +152,6 @@ def book_cover(title, author):
     d.text(((W - d.textlength(author, font=af)) / 2, 90), author, font=af, fill=(70, 80, 70))
     b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
 
-def page_cover(png_path):
-    """The first page (rendered by LibreOffice) as the shelf cover, as Hramota makes it: 240 wide."""
-    im = Image.open(png_path).convert("RGB")
-    w = 240; h = max(1, min(600, int(w * im.height / im.width)))
-    b = io.BytesIO(); im.resize((w, h), Image.LANCZOS).save(b, "PNG"); return b.getvalue()
-
-def render_first_page(path, tmp):
-    subprocess.run(["soffice", "--headless", "--convert-to", "png", "--outdir", tmp, path], check=True,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return os.path.join(tmp, os.path.splitext(os.path.basename(path))[0] + ".png")
-
 # ---------- documents ----------
 def make_epub(path, lang, L):
     chapters = L["chapters"]
@@ -195,6 +185,10 @@ def make_remont(path, L):
     from docx.shared import Pt
     d = Document()
     d.core_properties.author = ""; d.core_properties.last_modified_by = ""
+    # Large type, so the whole page reads well on a phone screenshot
+    d.styles["Normal"].font.size = Pt(17)
+    d.styles["Title"].font.size = Pt(34)
+    d.styles["Heading 1"].font.size = Pt(22)
     d.add_heading(L["remont_title"], 0)
     d.add_paragraph(L["remont_intro"])
     d.add_heading(L["remont_steps_h"], 1)
@@ -205,6 +199,8 @@ def make_remont(path, L):
     for row in L["remont_cost"]:
         cells = t.add_row().cells
         for i, v in enumerate(row): cells[i].text = v
+    d.add_heading(L["remont_note_h"], 1)
+    d.add_paragraph(L["remont_note"])
     d.save(path)
 
 def make_lease(path, L):
@@ -273,12 +269,8 @@ def main():
         book = os.path.join(d, L["book_title"] + ".epub")
         cover = make_epub(book, lang, L)
         Image.open(io.BytesIO(cover)).convert("RGB").resize((240, 360), Image.LANCZOS).save(os.path.join(d, "cover-" + os.path.basename(book) + ".png"))
-        files = [(L["remont_name"], make_remont), (L["lease_name"], make_lease), (L["budget_name"], make_budget), (L["pres_name"], make_pres), (L["pdf_name"], make_pdf)]
-        with tempfile.TemporaryDirectory() as tmp:
-            for name, fn in files:
-                p = os.path.join(d, name); fn(p, L)
-                src = os.path.join(tmp, "x" + os.path.splitext(name)[1]); shutil.copy(p, src)
-                with open(os.path.join(d, "cover-" + name + ".png"), "wb") as f: f.write(page_cover(render_first_page(src, tmp)))
+        for name, fn in [(L["remont_name"], make_remont), (L["lease_name"], make_lease), (L["budget_name"], make_budget), (L["pres_name"], make_pres), (L["pdf_name"], make_pdf)]:
+            fn(os.path.join(d, name), L)
         with open(os.path.join(d, "shelves.txt"), "w", encoding="utf-8") as f: f.write("\n".join(L["shelves"]) + "\n")
     print("written:", OUT)
 
