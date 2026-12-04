@@ -42,6 +42,8 @@ to_top() {  # label [target y]
     dump
     if XY=$(python3 "$HERE/find.py" "$TMP/ui.xml" "$1"); then
       Y=${XY#* }
+      # Too near the bottom edge: a drag from there is the system's «Home» gesture, so scroll first
+      if [ "$Y" -gt 2000 ]; then up; continue; fi
       if [ "$Y" -gt $((TARGET + 40)) ]; then adb shell input swipe 540 "$Y" 540 "$TARGET" 900; fi
       sleep 2; return 0
     fi
