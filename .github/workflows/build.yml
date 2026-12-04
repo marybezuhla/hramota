@@ -326,18 +326,30 @@ jobs:
           sparse-checkout: |
             .github/release-notes.md
             version.txt
+            app/src/main/voice
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: hramota-signed
           path: out
+      # Tetiana goes out with every release, so "Download" in the app (releases/latest) always finds her.
+      # Joined from the two parts in this repository and checked by size and SHA-256 (the numbers the
+      # app checks too) before it is published.
+      - name: Join the Ukrainian voice
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p voice
+          cat app/src/main/voice/uk-tetiana.onnx.part0 app/src/main/voice/uk-tetiana.onnx.part1 > voice/uk-tetiana.onnx
+          test "$(stat -c %s voice/uk-tetiana.onnx)" = 151507141
+          echo "6d76437e89207e973266b7b3911de8f2bab8cef25bbaaeeb40d34f5a0bae8df9  voice/uk-tetiana.onnx" | sha256sum -c -
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # The same version can be released only once: the tag already exists otherwise.
           V="$(tr -d '[:space:]' < version.txt)"
-          gh release create "v$V" out/*.apk \
+          gh release create "v$V" out/*.apk voice/uk-tetiana.onnx \
             --repo "${{ github.repository }}" --target "${{ github.sha }}" \
             --title "Hramota $V" --notes-file .github/release-notes.md --latest
