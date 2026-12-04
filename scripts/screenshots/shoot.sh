@@ -44,7 +44,7 @@ to_top() {  # label [target y]
       Y=${XY#* }
       # Too near the bottom edge: a drag from there is the system's «Home» gesture, so scroll first
       if [ "$Y" -gt 2000 ]; then up; continue; fi
-      if [ "$Y" -gt $((TARGET + 40)) ]; then adb shell input swipe 540 "$Y" 540 "$TARGET" 900; fi
+      if [ "$Y" -gt $((TARGET + 40)) ]; then adb shell input swipe 540 "$Y" 540 "$TARGET" 1500; fi
       sleep 2; return 0
     fi
     up
@@ -90,7 +90,7 @@ run() {
   adb shell cmd uimode night yes >/dev/null; start_app; shelf; shot 06_home_night
   adb shell cmd uimode night no >/dev/null; start_app
   tap "$(s $RES settings)"; to_top "$(s $RES settings_look)" 420; shot 07_themes
-  to_top "$(s $RES settings_about)" 300; shot 08_about
+  to_top "$(s $RES settings_about)" 460; shot 08_about
 }
 
 # For review: a narrow phone with a large font, and a tablet by day and at night.
