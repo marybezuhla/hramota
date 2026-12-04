@@ -77,8 +77,8 @@ run() {
   sleep 8; start_app; shelf
   # The book: a few pages in, where the marked passages are
   tap "$BOOK" 150; sleep 4; next_page; shot 04_book
-  # Reading aloud from here
-  tap "$(s $RES more)"; tap "$(s $RES read_aloud_start)"; sleep 6; shot 05_read_aloud
+  # Reading aloud a page further on, so the book stays under «Reading now» afterwards
+  next_page; tap "$(s $RES more)"; tap "$(s $RES read_aloud_start)"; sleep 6; shot 05_read_aloud
   tap "$(s $RES read_stop)" || true; back
   start_app; shelf; shot 01_home
   tap "$PLAN" 150; sleep 4; shot 02_document; back
@@ -88,7 +88,7 @@ run() {
   adb shell cmd uimode night yes >/dev/null; start_app; shelf; shot 06_home_night
   adb shell cmd uimode night no >/dev/null; start_app
   tap "$(s $RES settings)"; to_top "$(s $RES settings_look)" 420; shot 07_themes
-  to_top "$(s $RES settings_about)" 340; shot 08_about
+  to_top "$(s $RES settings_about)" 300; shot 08_about
 }
 
 # For review: a narrow phone with a large font, and a tablet by day and at night.
