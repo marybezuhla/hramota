@@ -51,6 +51,8 @@ to_top() {  # label [target y]
 }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
 start_app() { adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 6; }
+# The home screen opens on «Recent»: the shelf is the other tab (six demo documents)
+shelf() { tap "$(s ${RES:-values} shelf | sed 's/%1$d/6/')"; }
 # Turns the book's pages forward
 next_page() { adb shell input swipe 900 1300 150 1300 300; sleep 2; }
 
@@ -70,18 +72,18 @@ run() {
   demo enter; demo clock -e hhmm 1405; demo notifications -e visible false
   adb shell cmd uimode night no >/dev/null
   adb shell am start -W -n $PKG/.DemoActivity >/dev/null
-  sleep 8; start_app
+  sleep 8; start_app; shelf
   # The book: a few pages in, where the marked passages are
   tap "$BOOK" 150; sleep 4; next_page; next_page; shot 04_book
   # Reading aloud from here
   tap "$(s $RES more)"; tap "$(s $RES read_aloud_start)"; sleep 6; shot 05_read_aloud
   tap "$(s $RES read_stop)" || true; back
-  start_app; shot 01_home
+  start_app; shelf; shot 01_home
   tap "$PLAN" 150; sleep 4; shot 02_document; back
   tap "$LEASE" 150; sleep 4; tap "$(s $RES insp_more)"; shot 03_inspector
-  tap "$(s $RES insp_close)" || true; back
+  tap "$(s $RES insp_close)" || true; back; shelf
   # The same shelf at night: the app follows the phone, in the Spruce theme
-  adb shell cmd uimode night yes >/dev/null; start_app; shot 06_home_night
+  adb shell cmd uimode night yes >/dev/null; start_app; shelf; shot 06_home_night
   adb shell cmd uimode night no >/dev/null; start_app
   tap "$(s $RES settings)"; to_top "$(s $RES settings_look)" 420; shot 07_themes
   to_top "$(s $RES settings_about)" 420; shot 08_about
@@ -92,15 +94,15 @@ review() {
   local RES=values BOOK="$1" PLAN="$2"
   OUT="$ROOT/review"; rm -rf "$OUT"; mkdir -p "$OUT"
   adb shell settings put system font_scale 1.3; adb shell wm density 480   # about 360 dp wide
-  start_app; shot narrow_big_font_home
+  start_app; shelf || true; shot narrow_big_font_home
   tap "$(s $RES settings)" || true; shot narrow_big_font_settings; back
-  adb shell settings put system font_scale 2.0; start_app; shot narrow_font_2x_home
+  adb shell settings put system font_scale 2.0; start_app; shelf || true; shot narrow_font_2x_home
   adb shell settings put system font_scale 1.0; adb shell wm size 1600x2560; adb shell wm density 320
-  start_app; shot tablet_home
+  start_app; shelf || true; shot tablet_home
   tap "$PLAN" 150 || true; sleep 4; shot tablet_document; back
-  adb shell cmd uimode night yes >/dev/null; start_app; shot tablet_home_night
+  adb shell cmd uimode night yes >/dev/null; start_app; shelf || true; shot tablet_home_night
   adb shell cmd uimode night no >/dev/null
-  adb shell wm size 2560x1600; start_app; shot tablet_landscape_home
+  adb shell wm size 2560x1600; start_app; shelf || true; shot tablet_landscape_home
   adb shell wm size reset; adb shell wm density reset
 }
 
