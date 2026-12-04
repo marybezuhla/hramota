@@ -56,3 +56,4 @@ jobs:
         with:
           name: device-test
           path: out/
+          retention-days: 7

@@ -81,6 +81,13 @@ jobs:
         shell: bash
         run: bash .github/check-permissions.sh app/build/outputs/apk/release/app-release-unsigned.apk
 
+      - name: Check the manifest (no cloud backup, no plain HTTP, not debuggable, nothing open to other apps without a reason)
+        shell: bash
+        run: |
+          set -euo pipefail
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          python3 .github/check-manifest.py "$AAPT" app/build/outputs/apk/release/app-release-unsigned.apk
+
       # Accuracy report: LibreOffice renders the same test documents (with the same free fonts);
       # the difference per page goes to the log. A report for now, not a gate.
       - name: Compare rendering with LibreOffice
@@ -184,11 +191,13 @@ jobs:
         with:
           name: build-log
           path: log/
+          retention-days: 7
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hramota-unsigned
           path: app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: ${{ github.event_name == 'pull_request' && 3 || 14 }}
 
   # Saves the build log to the ci-logs branch. Runs no project code.
   logs:
@@ -299,6 +308,7 @@ jobs:
         with:
           name: hramota-signed
           path: out/*.apk
+          retention-days: 7
 
   # Publishes the signed APK. Never sees the signing key; uses only GitHub's own gh tool.
   publish:

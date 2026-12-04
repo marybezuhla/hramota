@@ -59,6 +59,7 @@ jobs:
         with:
           name: pdfium
           path: out/
+          retention-days: 7
 
   publish:
     needs: prepare
