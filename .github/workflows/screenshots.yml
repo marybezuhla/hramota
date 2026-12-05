@@ -1,0 +1,79 @@
+name: Screenshots
+
+# Store screenshots of the real app on an emulator, with the invented demo documents (debug build only).
+# The pictures are printed into the log (base64), checked by a person, and copied into fastlane/ by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/screenshots/**", "app/src/debug/**", ".github/workflows/screenshots.yml"]
+  pull_request:
+    paths: ["scripts/screenshots/**", "app/src/debug/**", ".github/workflows/screenshots.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with:
+          gradle-version: "8.14.3"
+
+      - name: Build the debug app
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle --no-daemon assembleDebug 2>&1 | tail -40
+
+      - name: Start an emulator
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          IMG="system-images;android-34;google_apis;x86_64"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          ls -l /dev/kvm
+          yes | "$SDK/sdkmanager" --licenses >/dev/null || true
+          "$SDK/sdkmanager" "emulator" "platform-tools" "$IMG" >/dev/null
+          echo no | "$SDK/avdmanager" create avd -n shot -k "$IMG" -d pixel_6
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          nohup "$ANDROID_HOME/emulator/emulator" -avd shot -no-window -no-audio -no-boot-anim -no-snapshot -accel on -gpu swiftshader_indirect > emulator.log 2>&1 &
+          timeout 300 adb wait-for-device || { tail -60 emulator.log; echo "::error::emulator did not appear"; exit 1; }
+          for i in $(seq 1 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
+          [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -50 emulator.log; echo "::error::emulator did not start"; exit 1; }
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+
+      - name: Take the screenshots
+        run: bash scripts/screenshots/shoot.sh app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Print the screenshots (base64 between markers)
+        if: always()
+        shell: bash
+        run: |
+          sudo apt-get install -y -qq pngquant >/dev/null || true
+          cd fastlane/metadata/android
+          for f in */images/phoneScreenshots/*.png; do pngquant --force --quality 75-95 --output "$f" "$f" || true; done
+          ls -l */images/phoneScreenshots/ || true
+          mkdir -p ../../../review
+          for f in ../../../review/*.png; do [ -f "$f" ] && pngquant --force --quality 75-95 --output "$f" "$f" || true; done
+          # The review pictures (narrow phone with large font, tablet) travel along, but never into fastlane/
+          tar czf /tmp/shots.tgz */images/phoneScreenshots -C ../../.. review
+          echo "SHOTS-BEGIN"; base64 -w 100 /tmp/shots.tgz; echo "SHOTS-END"
