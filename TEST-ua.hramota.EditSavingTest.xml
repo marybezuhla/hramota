@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.EditSavingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T16:16:33.469Z" hostname="ip-10-0-139-85" time="0.052">
+  <properties/>
+  <testcase name="writesAndChecks" classname="ua.hramota.EditSavingTest" time="0.044"/>
+  <testcase name="readOnlyFileIsLeftAlone" classname="ua.hramota.EditSavingTest" time="0.002"/>
+  <testcase name="appIgnoringTruncateGetsTheOriginalBack" classname="ua.hramota.EditSavingTest" time="0.003"/>
+  <testcase name="writingStoppedHalfwayGetsTheOriginalBack" classname="ua.hramota.EditSavingTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
