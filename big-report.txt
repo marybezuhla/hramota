@@ -1,0 +1,7 @@
+DOCX table, 9000 rows, 839 KB zipped: 1012 pages; read 609 ms (+25 MB), first page 709 ms, all pages +3549 ms (+21 MB), search all pages 477 ms, draw last page 82 ms
+CSV 100000 rows, 5864 K chars: 196 ms (+34 MB)
+XLSX 100000 rows × 12, 8215 KB zipped: read 1711 ms (+32 MB), find last row by text 0 ms
+DOCX prose, 30000 paragraphs: 2450 pages; read 540 ms (+36 MB), layout 3398 ms (+31 MB), search 711 ms
+Reader profile, 345 samples. Own time: DocxReader.indexOf 13%, UTF_8$Decoder.decodeArrayLoop 13%, KXmlParser.readValue 9%, LambdaForm$DMH/0x00007d66b022a400.invokeSpecial 8%, Inflater.inflateBytesBytes 7%, KXmlParser.next 6%, KXmlParser.parseStartTag 5%, KXmlParser.fillBuffer 3%, KXmlParser.readName 3%, ParaProps.with 3%, ParaProps.<init> 2%, StringPool.$$robo$$libcore_internal_StringPool$get 2%
+Reader profile, inclusive: DocxReader.read 100%, DocxReader$Body.streamTable 74%, KXmlParser.next 56%, Xml.subtree 55%, KXmlParser.readValue 27%, KXmlParser.parseStartTag 18%, KXmlParser.fillBuffer 17%, DocxReader$Body.row 15%, DocxReader.inspect 14%, DocxReader.indexOf$default 13%, DocxReader.indexOf 13%, DocxReader.inspect$has 13%, DocxReader$Body.blocks 13%, DocxReader$Body.para 13%, DocxReader.readLimited 10%, KXmlParser.readName 10%, KXmlParser.peekType 3%, ParaProps.with 3%, KXmlParser.readEndTag 3%, Styles.paragraph 2%
+Compare 36005 vs 35981 paragraphs: 212 changes in 194 ms (+0 MB)

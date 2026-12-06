@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.docx.DocxEditTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:51.985Z" hostname="runnervm5g69j" time="0.954">
+  <properties/>
+  <testcase name="splitJoinHeadingsAndLists" classname="ua.hramota.doc.docx.DocxEditTest" time="0.216"/>
+  <testcase name="tablesKeepTheirCellsAndCellsDoNotJoin" classname="ua.hramota.doc.docx.DocxEditTest" time="0.118"/>
+  <testcase name="scannerKeepsQuotedBracketsAndEntities" classname="ua.hramota.doc.docx.DocxEditTest" time="0.028"/>
+  <testcase name="typedTextAndFormattingAreSaved" classname="ua.hramota.doc.docx.DocxEditTest" time="0.087"/>
+  <testcase name="aNewNumberedListCountsFromOne" classname="ua.hramota.doc.docx.DocxEditTest" time="0.043"/>
+  <testcase name="propertiesKeepSchemaOrder" classname="ua.hramota.doc.docx.DocxEditTest" time="0.024"/>
+  <testcase name="commentsAreKeptMovedAddedAndRemoved" classname="ua.hramota.doc.docx.DocxEditTest" time="0.088"/>
+  <testcase name="unchangedSaveKeepsTheDocumentToTheByte" classname="ua.hramota.doc.docx.DocxEditTest" time="0.346"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.ui.CoversTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:13:44.098Z" hostname="runnervm5g69j" time="0.093">
+  <properties/>
+  <testcase name="titlesComeFromTheDocument" classname="ua.hramota.ui.CoversTest" time="0.026"/>
+  <testcase name="coverChoiceIsRemembered" classname="ua.hramota.ui.CoversTest" time="0.017"/>
+  <testcase name="picturesAsUsual" classname="ua.hramota.ui.CoversTest" time="0.019"/>
+  <testcase name="fileNamesAreSafe" classname="ua.hramota.ui.CoversTest" time="0.015"/>
+  <testcase name="theSameTitleGetsTheSamePattern" classname="ua.hramota.ui.CoversTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.ConvertTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:44.502Z" hostname="runnervm5g69j" time="0.834">
+  <properties/>
+  <testcase name="docBecomesDocxWithTheSameText" classname="ua.hramota.doc.ConvertTest" time="0.38"/>
+  <testcase name="xlsBecomesXlsxWithTheSameValues" classname="ua.hramota.doc.ConvertTest" time="0.263"/>
+  <testcase name="docxMergesFollowTheColumnNotTheCellNumber" classname="ua.hramota.doc.ConvertTest" time="0.064"/>
+  <testcase name="newDocumentsOpenAndLeaveCompatibilityModeOff" classname="ua.hramota.doc.ConvertTest" time="0.066"/>
+  <testcase name="xlsxKeeps1904DatesHiddenSheetsAndValidNames" classname="ua.hramota.doc.ConvertTest" time="0.056"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

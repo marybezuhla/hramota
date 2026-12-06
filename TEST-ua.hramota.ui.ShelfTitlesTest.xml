@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.ui.ShelfTitlesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:13:44.310Z" hostname="runnervm5g69j" time="0.085">
+  <properties/>
+  <testcase name="theTitleIsKept" classname="ua.hramota.ui.ShelfTitlesTest" time="0.025"/>
+  <testcase name="aFileNameIsMadeReadable" classname="ua.hramota.ui.ShelfTitlesTest" time="0.016"/>
+  <testcase name="theBooksOwnTitleIsShown" classname="ua.hramota.ui.ShelfTitlesTest" time="0.025"/>
+  <testcase name="programTitlesAreNotTaken" classname="ua.hramota.ui.ShelfTitlesTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

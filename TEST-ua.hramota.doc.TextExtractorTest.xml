@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.TextExtractorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:46.338Z" hostname="runnervm5g69j" time="0.289">
+  <properties/>
+  <testcase name="headingStyleNames" classname="ua.hramota.doc.TextExtractorTest" time="0.051"/>
+  <testcase name="markdownHeadings" classname="ua.hramota.doc.TextExtractorTest" time="0.061"/>
+  <testcase name="missingPartFails" classname="ua.hramota.doc.TextExtractorTest" time="0.056"/>
+  <testcase name="docxParagraphsHeadingsAndTrackedDeletions" classname="ua.hramota.doc.TextExtractorTest" time="0.033"/>
+  <testcase name="formatDetection" classname="ua.hramota.doc.TextExtractorTest" time="0.037"/>
+  <testcase name="odtParagraphsSpacesAndHeadings" classname="ua.hramota.doc.TextExtractorTest" time="0.05"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

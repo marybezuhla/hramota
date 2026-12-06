@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.book.BookReadersTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:46.648Z" hostname="runnervm5g69j" time="0.369">
+  <properties/>
+  <testcase name="oddLinksAndNamedLetters" classname="ua.hramota.doc.book.BookReadersTest" time="0.079"/>
+  <testcase name="ignoresDefinedEntities" classname="ua.hramota.doc.book.BookReadersTest" time="0.069"/>
+  <testcase name="readsFb2InOldEncodingAndZip" classname="ua.hramota.doc.book.BookReadersTest" time="0.054"/>
+  <testcase name="readsEpub" classname="ua.hramota.doc.book.BookReadersTest" time="0.07"/>
+  <testcase name="readsFb2" classname="ua.hramota.doc.book.BookReadersTest" time="0.042"/>
+  <testcase name="refusesEntitiesHoweverHidden" classname="ua.hramota.doc.book.BookReadersTest" time="0.05"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

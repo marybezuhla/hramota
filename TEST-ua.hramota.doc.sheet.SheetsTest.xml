@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.sheet.SheetsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:56.214Z" hostname="runnervm5g69j" time="0.134">
+  <properties/>
+  <testcase name="damagedFilesFailCleanly" classname="ua.hramota.doc.sheet.SheetsTest" time="0.018"/>
+  <testcase name="numberFormats" classname="ua.hramota.doc.sheet.SheetsTest" time="0.058"/>
+  <testcase name="xls" classname="ua.hramota.doc.sheet.SheetsTest" time="0.022"/>
+  <testcase name="xlsx" classname="ua.hramota.doc.sheet.SheetsTest" time="0.018"/>
+  <testcase name="columnsAndReferences" classname="ua.hramota.doc.sheet.SheetsTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

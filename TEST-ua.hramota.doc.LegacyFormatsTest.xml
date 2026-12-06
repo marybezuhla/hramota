@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.LegacyFormatsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:45.340Z" hostname="runnervm5g69j" time="0.215">
+  <properties/>
+  <testcase name="widthsFollowContent" classname="ua.hramota.doc.LegacyFormatsTest" time="0.01"/>
+  <testcase name="hugeInputsAreBounded" classname="ua.hramota.doc.LegacyFormatsTest" time="0.17"/>
+  <testcase name="damagedFilesFailCleanly" classname="ua.hramota.doc.LegacyFormatsTest" time="0.02"/>
+  <testcase name="readsWord97Text" classname="ua.hramota.doc.LegacyFormatsTest" time="0.001"/>
+  <testcase name="readsUnicodeText" classname="ua.hramota.doc.LegacyFormatsTest" time="0.006"/>
+  <testcase name="windows1251Csv" classname="ua.hramota.doc.LegacyFormatsTest" time="0.006"/>
+  <testcase name="csvQuotesAndSeparators" classname="ua.hramota.doc.LegacyFormatsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

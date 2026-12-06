@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.docx.DocxHostileTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:52.955Z" hostname="runnervm5g69j" time="1.022">
+  <properties/>
+  <testcase name="badNumbersInFormatting" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.084"/>
+  <testcase name="emptyAndTableOnlyDocuments" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.109"/>
+  <testcase name="hugeListStart" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.161"/>
+  <testcase name="zeroAndNegativePageSize" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.081"/>
+  <testcase name="deeplyNestedLinks" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.232"/>
+  <testcase name="manyCellsInOneRow" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.178"/>
+  <testcase name="hugePageSize" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.03"/>
+  <testcase name="deeplyNestedTables" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.073"/>
+  <testcase name="doctypeIsRefused" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.022"/>
+  <testcase name="hugeAndNegativeGridSpan" classname="ua.hramota.doc.docx.DocxHostileTest" time="0.049"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.docx.DocxRenderTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:54.005Z" hostname="runnervm5g69j" time="1.969">
+  <properties/>
+  <testcase name="tallTableRowsBreakAcrossPages" classname="ua.hramota.doc.docx.DocxRenderTest" time="0.055"/>
+  <testcase name="pageBreakStartsNewPage" classname="ua.hramota.doc.docx.DocxRenderTest" time="0.059"/>
+  <testcase name="bundledFontsAreLoaded" classname="ua.hramota.doc.docx.DocxRenderTest" time="0.029"/>
+  <testcase name="headersAndFooters" classname="ua.hramota.doc.docx.DocxRenderTest" time="0.04"/>
+  <testcase name="numberingLabels" classname="ua.hramota.doc.docx.DocxRenderTest" time="0.019"/>
+  <testcase name="rendersEveryTestDocument" classname="ua.hramota.doc.docx.DocxRenderTest" time="1.763"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

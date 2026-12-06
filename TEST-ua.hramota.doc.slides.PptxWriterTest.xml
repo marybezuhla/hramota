@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.slides.PptxWriterTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:56.799Z" hostname="runnervm5g69j" time="0.04">
+  <properties/>
+  <testcase name="pptBecomesPptx" classname="ua.hramota.doc.slides.PptxWriterTest" time="0.04"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

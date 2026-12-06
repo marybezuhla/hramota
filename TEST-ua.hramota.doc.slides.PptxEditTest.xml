@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.hramota.doc.slides.PptxEditTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T02:12:56.549Z" hostname="runnervm5g69j" time="0.245">
+  <properties/>
+  <testcase name="animatedParagraphsAreNotSplitAndQuotedAttributesStayValid" classname="ua.hramota.doc.slides.PptxEditTest" time="0.043"/>
+  <testcase name="aNewPresentationGetsSlides" classname="ua.hramota.doc.slides.PptxEditTest" time="0.035"/>
+  <testcase name="aSlideLinkedToIsNotTakenOut" classname="ua.hramota.doc.slides.PptxEditTest" time="0.024"/>
+  <testcase name="textIsEditedAndTheRestKept" classname="ua.hramota.doc.slides.PptxEditTest" time="0.046"/>
+  <testcase name="sectionsFollowTheOrder" classname="ua.hramota.doc.slides.PptxEditTest" time="0.033"/>
+  <testcase name="slidesAreMovedAddedAndTakenOut" classname="ua.hramota.doc.slides.PptxEditTest" time="0.037"/>
+  <testcase name="theOutlineViewDoesNotHoldSlidesBack" classname="ua.hramota.doc.slides.PptxEditTest" time="0.027"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
