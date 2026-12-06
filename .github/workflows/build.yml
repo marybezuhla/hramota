@@ -22,21 +22,25 @@ jobs:
       contents: read
       # To check the PDF engine's build attestation (read only)
       attestations: read
+    outputs:
+      released: ${{ steps.version.outputs.released }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
 
       - name: Check version
+        id: version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="$(tr -d '[:space:]' < version.txt)"
           echo "$V" | grep -Eq '^[0-9]+\.[0-9]{1,2}\.[0-9]{1,2}$' || { echo "::error::version.txt must be major.minor.patch (minor and patch below 100), got '$V'"; exit 1; }
-          # A push to main becomes a release: stop here, before any approval, if this version is already out.
+          # A push to main becomes a release; a version already out only builds and tests (no release, no approval asked).
           if [ "${{ github.event_name }}" = push ] && [ "${{ github.ref }}" = refs/heads/main ] \
              && gh api "repos/${{ github.repository }}/releases/tags/v$V" >/dev/null 2>&1; then
-            echo "::error::v$V is already released; raise version.txt first."; exit 1
+            echo "::notice::v$V is already released: this push only builds and tests. Raise version.txt to release."
+            echo "released=true" >> "$GITHUB_OUTPUT"
           fi
 
       # The PDF engine in the repository must be byte for byte the attested release build
@@ -224,7 +228,7 @@ jobs:
   # no Gradle or other third-party build code: just the Android SDK's own zipalign and apksigner.
   release:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.released != 'true'
     runs-on: ubuntu-latest
     environment: release
     concurrency:
