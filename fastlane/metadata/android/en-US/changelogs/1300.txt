@@ -1,1 +1,0 @@
-Hramota 0.13.0. Requires Android 12 or newer.
