@@ -1,0 +1,5 @@
+Hramota 1.0.0.
+• First stable version.
+• Tetiana's voice for reading aloud now comes from Hramota's own release.
+• Lighter texts.
+Requires Android 12 or newer.
